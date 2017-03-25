@@ -43,19 +43,35 @@ I know you want to uncomment this....don't!  This represents a hook for the new 
 _NCORES_ 
 This is the number of threads multi-threaded steps should use.
 
-===EVERYTHING BELOW FOR SWIF ONLY===
-# PROJECT INFO
-#VERBOSE=True
-WORKFLOW_NAME=WORKFLOW-NAME #SWIF workflow name
-PROJECT = gluex          # http://scicomp.jlab.org/scicomp/#/projects
-TRACK= simulation     	   # https://scicomp.jlab.org/docs/batch_job_tracks
+                   ===EVERYTHING BELOW FOR SWIF ONLY===
+[optional] _VERBOSE_
+This is used to print out the command given to SWIF and is useful for some debugging.
 
-#environment file location
-ENVIRONMENT_FILE=your-environment-files#change this to your own environment file
+_WORKFLOW_NAME_
+The workflow name swif will use.  It will be created if it doesn't exist.  It will use the same workflow if it does.
 
-# RESOURCES for swif jobs
-NCORES=4               # Number of CPU cores
-DISK=5GB            # Max Disk usage
-RAM=5GB            # Max RAM usage
-TIMELIMIT=300minutes      # Max walltime
-OS=centos7 # Specify CentOS65 machines
+_PROJECT_
+There should be no need to change this from "gluex", but is left here if needed for future book keeping. See: [sciComp Projects](http://scicomp.jlab.org/scicomp/#/projects) for more info.
+
+_TRACK_
+There should be no need to change this from "simulation", but is left here if needed for future book keeping. See: [sciComp Tracks](https://scicomp.jlab.org/docs/batch_job_tracks) for more info.
+
+_ENVIRONMENT_FILE_
+This is the full path (including file) that will be sourced when running a swif job. If you use the build-scripts method in which an xml file is needed as input it is suggested to make a simple script that sources the appropriate file with the appropriate xml and reference that file here.  Note: currently only c shell is allowed.  A bash compatible version is planned.
+
+_DISK_
+This is the maximum disk space the each job requires.
+
+_RAM_
+This is the maximum amount of ram each job requires.
+
+_TIMELIMIT_
+This is the maximum walltime for each job
+
+_OS_
+Specifies what OS the job will be submitted to.  This can be either centos7 or centos65.
+
+***
+**Command Line Arguments**
+
+For now call gluex_MC.py -h for help.  More to come here soon. 
