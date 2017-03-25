@@ -22,16 +22,16 @@ This is the generator you wish to use.  Currently on genr8, genEtaRegge, gen_2pi
 _GENERATOR_CONFIG_ 
 All generators are expected to have a configuration file necessary for proper generation.  In, every case there have been slight modifications to the style of these files.  This modification is necessary to provide hooks for the wrapper to do as much of the work as possible.  That being said the file you have sitting around will probably work, just without the generalizations MCwrapper can provide.  The one exception are the configuration files for "amptools" style generators which should now have an addtional blank line (#    ) placed at the very top.  For your convenience example files for all supported generators have been provided in the Generators folder.
 
-optional _eBEAM_ENERGY_
+[optional] _eBEAM_ENERGY_
 This parameter can be commented out (in which case default values will be used) and represents the electron beam energy of the generator in GeV
 
-_COHERENT_PEAK_ 
+[optional] _COHERENT_PEAK_ 
 This parameter can be commented out (in which case default values will be used) and represents the position of the coherent peak in GeV
 
-_GEN_MIN_ENERGY_
+[optional] _GEN_MIN_ENERGY_
 This parameter can be commented out (in which case default values will be used) and represents the minimum photon energy in GeV
 
-_GEN_MAX_ENERGY_
+[optional] _GEN_MAX_ENERGY_
 This parameter can be commented out (in which case default values will be used) and represents the maximum photon energy in GeV
 
 _GEANT_VERSION_
