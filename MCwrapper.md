@@ -1,6 +1,6 @@
 Using MCwrapper assumes you have a working build of sim-recon, hdgeant, amptools, or access to a working build. It is recommended to use either the build-scripts provided by Mark I. or hdpm provided by Nathan S.
 
-Currently, to run MCwrapper you must clone the hd_utilities folder and set the environment variable "MCWRAPPER_CENTRAL" to be the full path to the folder containing gluex_mc.py. Once this is done, you need to supply a config file for the wrapper. An example of such a configuration file can be found in $MCWRAPPER_CENTRAL/examples. Simply, fill out the required parameters and you are ready to run. To run: $MCWRAPPER_CENTRAL/gluex_mc.py /the/config/file/for/mcwrapper [Run number] [number of events]. A -h option is available for all of the command line options, but you may look below for a detailed description of both the configuration file and command line arguments.
+Currently, to run MCwrapper you must have the environment variable "MCWRAPPER_CENTRAL" set to be the full path to the folder containing gluex_mc.py.  This is done automatically at jlab with Mark's "build-scripts".  Once this is done, you need to supply a config file for the wrapper. An example of such a configuration file can be found in $MCWRAPPER_CENTRAL/examples. Simply, fill out the required parameters and you are ready to run. To run: $MCWRAPPER_CENTRAL/gluex_mc.py /the/config/file/for/mcwrapper [Run number] [number of events]. A -h option is available for all of the command line options, but you may look below for a detailed description of both the configuration file and command line arguments.
 
 The philosophy of options is that the configuration file for the wrapper itself should contain parameters that are rarely modified over the course of an analysis (e.g. the geant version).  The command line arguments (which swif jobs should respect) are usually frequently changing variables (eg number of events).  Currently there is no parity between the configuration file and command line options.
 
@@ -57,7 +57,7 @@ _TRACK_
 There should be no need to change this from "simulation", but is left here if needed for future book keeping. See: [sciComp Tracks](https://scicomp.jlab.org/docs/batch_job_tracks) for more info.
 
 _ENVIRONMENT_FILE_
-This is the full path (including file) that will be sourced when running a swif job. If you use the build-scripts method in which an xml file is needed as input it is suggested to make a simple script that sources the appropriate file with the appropriate xml and reference that file here.  Note: currently only c shell is allowed.  A bash compatible version is planned.
+This is the full path (including file) that will be sourced when running a swif job. If you use the build-scripts method in which an xml file is needed as input it is suggested to make a simple script that sources the appropriate file with the appropriate xml and reference that file here.
 
 _DISK_
 This is the maximum disk space the each job requires.
