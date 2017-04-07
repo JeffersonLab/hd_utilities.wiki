@@ -13,6 +13,9 @@ By default the wrapper will use the MakeMC.csh which is responsible for the actu
 _CUSTOM_GCONTROL_ 
 The intention is that Gcontrol.in can become a standard template file for Geant to use.  If there is a card that is needed for an analysis and Gcontrol.in does not use it then a user can make a copy of Gcontrol, make the appropriate modifications and tell the wrapper to use this file instead.
 
+[optional] _TAG_
+Here you may provide an optional string which will act as a prefix for all of the files produced.  This can be useful if you are doing multiple runs based off of the same general chain but differ in some small way (e.g. "Flat")
+
 _DATA_OUTPUT_BASE_DIR_
 This is simply where the output will go.  The wrapper will produce many subfolders to hold the output.  This directory, and all of the subfolders, will be created if they don't exist.
 
