@@ -16,6 +16,9 @@ The intention is that Gcontrol.in can become a standard template file for Geant 
 [optional] _TAG_
 Here you may provide an optional string which will act as a prefix for all of the files produced.  This can be useful if you are doing multiple runs based off of the same general chain but differ in some small way (e.g. "Flat")
 
+[optional] _CUSTOM_PLUGINS_
+This is a comma-separated list of plugins that will be run alongside both danarest and monitoring_hists (e.g. plugin1,plugin2).
+
 _DATA_OUTPUT_BASE_DIR_
 This is simply where the output will go.  The wrapper will produce many subfolders to hold the output.  This directory, and all of the subfolders, will be created if they don't exist.
 
