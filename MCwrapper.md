@@ -17,13 +17,13 @@ The intention is that Gcontrol.in can become a standard template file for Geant 
 Here you may provide an optional string which will act as a prefix for all of the files produced.  This can be useful if you are doing multiple runs based off of the same general chain but differ in some small way (e.g. "Flat")
 
 [optional] _CUSTOM_PLUGINS_
-This is a comma-separated list of plugins that will be run alongside both danarest and monitoring_hists (e.g. plugin1,plugin2).
+This is a comma-separated list of plugins that will be run alongside both danarest and monitoring_hists (e.g. plugin1,plugin2).  You may also set this equal to file:/use/this/file.cfg to use a configuration file in hd_root.  Note: this overrides any default plugins run.
 
 _DATA_OUTPUT_BASE_DIR_
-This is simply where the output will go.  The wrapper will produce many subfolders to hold the output.  This directory, and all of the subfolders, will be created if they don't exist.
+This is simply where the output will go.  The wrapper will produce many subfolders to hold the output.  This directory, and all of the sub-folders, will be created if they don't exist.
 
 _GENERATOR_ 
-This is the generator you wish to use.  Currently on genr8, genEtaRegge, gen_2pi_amp, and gen_pi0 are supported.  If a user wishes to use this frame work for other generators they may contact Thomas Britton or attempt to customize their own copy of MakeMC.csh to include support.
+This is the generator you wish to use.  Currently on genr8, genEtaRegge, gen_2pi_amp, and gen_pi0 are supported.  If a user wishes to use this frame work for other generators they may contact Thomas Britton or attempt to customize their own copy of MakeMC.(c)sh to include support.  Additionally file:/my/generated/file.hddm my be chosen which will bypass the generation step in favour of using the supplied file
 
 _GENERATOR_CONFIG_ 
 All generators are expected to have a configuration file necessary for proper generation.  In, every case there have been slight modifications to the style of these files.  This modification is necessary to provide hooks for the wrapper to do as much of the work as possible.  That being said the file you have sitting around will probably work, just without the generalizations MCwrapper can provide.  The one exception are the configuration files for "amptools" style generators which should now have an addtional blank line (#    ) placed at the very top.  For your convenience example files for all supported generators have been provided in the Generators folder.
