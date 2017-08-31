@@ -1,6 +1,6 @@
 Using MCwrapper assumes you have a working build of sim-recon, hdgeant, amptools, or access to a working build. It is recommended to use either the build-scripts provided by Mark I. or hdpm provided by Nathan S.
 
-Currently, to run MCwrapper you must have the environment variable "MCWRAPPER_CENTRAL" set to be the full path to the folder containing gluex_MC.py.  This is done automatically at jlab with Mark's "build-scripts".  Once this is done, you need to supply a config file for the wrapper. An example of such a configuration file can be found in $MCWRAPPER_CENTRAL/examples. Simply, fill out the required parameters and you are ready to run. To run: $MCWRAPPER_CENTRAL/gluex_MC.py /the/config/file/for/mcwrapper [Run number] [number of events]. A -h option is available for all of the command line options, but you may look below for a detailed description of both the configuration file and command line arguments.
+Currently, to run MCwrapper you must have the environment variable "MCWRAPPER_CENTRAL" set to be the full path to the folder containing gluex_MC.py.  This is done automatically at jlab with Mark's "build-scripts" and in hdpm.  Once this is done, you need to supply a config file for the wrapper. An example of such a configuration file can be found in $MCWRAPPER_CENTRAL/examples. Simply, fill out the required parameters and you are ready to run. To run: $MCWRAPPER_CENTRAL/gluex_MC.py /the/config/file/for/mcwrapper [Run number] [number of events]. A -h option is available for all of the command line options, but you may look below for a detailed description of both the configuration file and command line arguments.
 
 The philosophy of options is that the configuration file for the wrapper itself should contain parameters that are rarely modified over the course of an analysis (e.g. the geant version).  The command line arguments (which swif jobs should respect) are usually frequently changing variables (eg number of events).  Currently there is no parity between the configuration file and command line options.
 
@@ -29,10 +29,10 @@ _GENERATOR_CONFIG_
 All generators are expected to have a configuration file necessary for proper generation.  In, every case there have been slight modifications to the style of these files.  This modification is necessary to provide hooks for the wrapper to do as much of the work as possible.  That being said the file you have sitting around will probably work, just without the generalizations MCwrapper can provide.  The one exception are the configuration files for "amptools" style generators which should now have an addtional blank line (#    ) placed at the very top.  For your convenience example files for all supported generators have been provided in the Generators folder.
 
 [optional] _eBEAM_ENERGY_
-This parameter can be commented out (in which case default values will be used) and represents the electron beam energy of the generator in GeV
+This parameter can be commented out to "rcdb" (in which case the value from rcdb will be used or, in the case of failure, a default will be used) and represents the electron beam energy of the generator in GeV
 
 [optional] _COHERENT_PEAK_ 
-This parameter can be commented out (in which case default values will be used) and represents the position of the coherent peak in GeV
+This parameter can be commented out or set to "rcdb" (in which case the value from rcdb will be used or, in the case of failure, a default will be used) and represents the position of the coherent peak in GeV
 
 [optional] _GEN_MIN_ENERGY_
 This parameter can be commented out (in which case default values will be used) and represents the minimum photon energy in GeV
@@ -49,18 +49,21 @@ This is what kind of background you want to use.  It can be "None" which means i
 _NCORES_ 
 This is the number of threads multi-threaded steps should use.  This is also the variable that holds other information that qsub needs e.g. #ofNodes:NodeID:PPN or #ofNodes:PPN.  Consult your institution for the expected form, then, if MCwrapper needs more generalizing I can do that.
 
+[optional] _SQLITEPATH_
+This is the path to the sqlite file, which will be copied locally when used.  By default it is not used.
+
                    ===EVERYTHING BELOW FOR BATCH ONLY===
 [optional] _VERBOSE_
 This is used to print out the command given to SWIF and is useful for some debugging.
 
 _BATCH_SYSTEM_
-This is the batch system that you use.  Currently it supports "swif" and "qsub" with plans to support "condor" and hopefully, eventually, OSG
+This is the batch system that you use.  It also supports [batch system]:[queue name] for those institutions needing the queue name to be provided.  Currently it supports "swif" and "qsub" with plans to support "condor" and hopefully, eventually, the OSG.
 
 [psuedo-optional] _RUNNING_DIRECTORY_
-This is not needed for swif. qsub, however, requires a directory to run in.  This is the full path of that directory.  If it doesn't exist it will be created.  If it is discovered that some institutions using qsub don't need this parameter I will change the code to accommodate the multiple qsub flavors.
+This is not needed for swif. qsub, however, requires a directory to run in.  This is the full path of that directory.  If it doesn't exist it will be created. The wrapper will cd into this directory first before assembling the necessary resources to produce your MC
 
 _WORKFLOW_NAME_
-The workflow name swif will use.  It will be created if it doesn't exist.  It will use the same workflow if it does.  This is also used to name the jobs in qsub
+The workflow name swif will use.  It will be created if it doesn't exist.  It will use the same workflow if it does (the error can be ignored).  This is also used to name the jobs in qsub
 
 _PROJECT_
 There should be no need to change this from "gluex", but is left here if needed for future book keeping. See: [sciComp Projects](http://scicomp.jlab.org/scicomp/#/projects) for more info.
@@ -78,10 +81,10 @@ _RAM_
 This is the maximum amount of ram each job requires.
 
 _TIMELIMIT_
-This is the maximum walltime for each job
+This is the maximum walltime for each job.  Some systems may require the form xx:xx:xx and is accepted by MCwrapper.
 
 _OS_
-Specifies what OS the job will be submitted to.  This can be either centos7 or centos65.
+Specifies what OS the job will be submitted to.  This can be either centos7 or centos65 and only really applies to SWIF currently
 
 ***
 **Command Line Arguments**
