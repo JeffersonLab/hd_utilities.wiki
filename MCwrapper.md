@@ -1,3 +1,15 @@
+### DEPRICATED
+
+**Project moved to https://github.com/JeffersonLab/gluex_MCwrapper**
+
+**New documentation**
+https://www.overleaf.com/read/bqynmnwstzfx
+
+
+***
+
+### Former Documentation
+
 Using MCwrapper assumes you have a working build of sim-recon, hdgeant, amptools, or access to a working build. It is recommended to use either the build-scripts provided by Mark I. or hdpm provided by Nathan S.
 
 Currently, to run MCwrapper you must have the environment variable "MCWRAPPER_CENTRAL" set to be the full path to the folder containing gluex_MC.py.  This is done automatically at jlab with Mark's "build-scripts" and in hdpm.  Once this is done, you need to supply a config file for the wrapper. An example of such a configuration file can be found in $MCWRAPPER_CENTRAL/examples. Simply, fill out the required parameters and you are ready to run. To run: $MCWRAPPER_CENTRAL/gluex_MC.py /the/config/file/for/mcwrapper [Run number] [number of events]. A -h option is available for all of the command line options, but you may look below for a detailed description of both the configuration file and command line arguments.
